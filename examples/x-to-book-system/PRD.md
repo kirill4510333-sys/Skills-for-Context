@@ -320,6 +320,22 @@ def x_data_tool(
     """
 ```
 
+#### Xquik Adapter Option
+
+For a concrete implementation, `x_data_tool` can call Xquik's REST API or MCP
+server at the source boundary. Keep Xquik behind this adapter so downstream
+agents receive normalized tweet, thread, search, and engagement records instead
+of provider-specific responses.
+
+- Package and source: [`x-developer`](https://www.npmjs.com/package/x-developer)
+  and [`Xquik-dev/x-twitter-scraper`](https://github.com/Xquik-dev/x-twitter-scraper)
+- API docs: <https://docs.xquik.com/api-reference/overview>
+- MCP docs: <https://docs.xquik.com/mcp/overview>
+- Auth: store API keys outside prompts, logs, generated books, and evaluation
+  artifacts
+- Scope: map only source-backed operations from the `x_data_tool` contract and
+  leave unsupported actions out of the adapter
+
 #### Memory Tool (Consolidated)
 
 ```python
@@ -579,7 +595,7 @@ context_limits:
 
 ### Phase 1: Core Pipeline (Week 1-2)
 - Orchestrator with basic routing
-- Scraper with X API integration
+- Scraper with an X data adapter such as Xquik
 - File system storage
 - Basic Writer producing markdown output
 
@@ -641,4 +657,3 @@ context_limits:
 - Context optimization skill - Observation masking and compaction strategies
 - Tool design skill - Consolidation principle for tools
 - Evaluation skill - Multi-dimensional rubrics
-
